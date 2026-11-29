@@ -1,0 +1,10 @@
+/vendor/
+/.env
+/storage/uploads/payment_proofs/*
+!/storage/uploads/payment_proofs/.gitkeep
+/storage/qrcodes/*
+!/storage/qrcodes/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+.DS_Store
+Thumbs.db

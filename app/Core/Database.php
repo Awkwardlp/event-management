@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Core;
+
+use App\Config\Env;
+use PDO;
+use PDOException;
+
+final class Database
+{
+    private static ?PDO $instance = null;
+
+    public static function connection(): PDO
+    {
+        if (self::$instance !== null) {
+            return self::$instance;
+        }
+
+        $host = Env::get('DB_HOST', '127.0.0.1');
+        $port = Env::get('DB_PORT', '3306');
+        $name = Env::get('DB_NAME', 'convera_event_db');
+        $user = Env::get('DB_USER', 'root');
+        $pass = Env::get('DB_PASS', '');
+
+        $dsn = "mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4";
+
+        try {
+            self::$instance = new PDO($dsn, $user ?? 'root', $pass ?? '', [
+                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES   => false,
+                PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci",
+            ]);
+        } catch (PDOException $e) {
+            app_log('CRITICAL', 'Database connection failed: ' . $e->getMessage());
+            throw $e;
+        }
+
+        return self::$instance;
+    }
+}

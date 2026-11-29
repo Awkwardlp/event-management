@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="converaGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#372896"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#converaGrad)"/>
+  <path d="M32 14L47 22.66V41.34L32 50L17 41.34V22.66L32 14Z" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M39 27.5L32 23.5L25 27.5V36.5L32 40.5L39 36.5" stroke="#F7CF1B" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

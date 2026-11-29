@@ -1,0 +1,52 @@
+:root {
+    /* Primary & Secondary Brand (Sampled from Design References) */
+    --color-indigo-950: #231E54;
+    --color-indigo-900: #3A3470;
+    --color-indigo-700: #434487;
+    --color-violet-600: #5243C2;
+    --color-periwinkle-400: #7481B5;
+    --color-periwinkle-300: #A3BADA;
+
+    /* Accent */
+    --color-gold-500: #FFDC00;
+    --color-gold-600: #EAC700;
+    --color-gold-100: #FEF7D1;
+
+    /* Surfaces & Neutrals */
+    --color-slate-100: #D7DFEA;
+    --color-slate-200: #DDE3EE;
+    --color-surface: #FFFFFF;
+    --color-surface-soft: #F7F8FC;
+    --color-ink-900: #14151C;
+    --color-ink-600: #525866;
+    --color-ink-400: #7D8597;
+
+    /* Semantic */
+    --color-success: #10B981;
+    --color-success-bg: #ECFDF5;
+    --color-success-ink: #065F46;
+    --color-warning: #F59E0B;
+    --color-warning-bg: #FFFBEB;
+    --color-warning-ink: #92400E;
+    --color-danger: #EF4444;
+    --color-danger-bg: #FEF2F2;
+    --color-danger-ink: #991B1B;
+    --color-info: #3B82F6;
+    --color-info-bg: #EFF6FF;
+    --color-info-ink: #1E40AF;
+
+    /* Typography */
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-script: 'Covered By Your Grace', cursive;
+    --font-mono: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    /* Radii & Shadows */
+    --radius-pill: 9999px;
+    --radius-banner: 28px;
+    --radius-card: 20px;
+    --radius-media: 14px;
+    --radius-input: 12px;
+    --shadow-float: 0 16px 40px -12px rgba(27, 24, 68, 0.14);
+    --shadow-soft: 0 8px 24px -8px rgba(27, 24, 68, 0.08);
+    --transition-base: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
