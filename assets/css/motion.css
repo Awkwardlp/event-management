@@ -1,0 +1,181 @@
+/* ReactBits-inspired Motion System (BlurText, FadeContent, SpotlightCard, Magnet) */
+
+/* 1. BlurText (from reactbits.dev/text-animations/blur-text) */
+.rb-blur-word {
+    display: inline-block;
+    will-change: transform, filter, opacity;
+    opacity: 0;
+    filter: blur(10px);
+    transform: translate3d(0, var(--rb-from-y, -26px), 0);
+}
+
+.rb-blur-word.is-in {
+    animation: rbBlurIn var(--rb-duration, 0.72s) cubic-bezier(0.22, 1, 0.36, 1) var(--rb-delay, 0ms) forwards;
+}
+
+@keyframes rbBlurIn {
+    0% {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translate3d(0, var(--rb-from-y, -26px), 0);
+    }
+    55% {
+        opacity: 0.75;
+        filter: blur(3px);
+        transform: translate3d(0, var(--rb-overshoot-y, 3px), 0);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* 2. FadeContent (from reactbits.dev/animations/fade-content) */
+[data-rb-fade] {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translate3d(0, 20px, 0);
+    transition:
+        opacity var(--rb-fade-dur, 0.75s) cubic-bezier(0.22, 1, 0.36, 1) var(--rb-fade-delay, 0ms),
+        filter var(--rb-fade-dur, 0.75s) cubic-bezier(0.22, 1, 0.36, 1) var(--rb-fade-delay, 0ms),
+        transform var(--rb-fade-dur, 0.75s) cubic-bezier(0.22, 1, 0.36, 1) var(--rb-fade-delay, 0ms);
+    will-change: opacity, filter, transform;
+}
+
+[data-rb-fade].is-visible {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0);
+}
+
+/* 3. SpotlightCard (from reactbits.dev/components/spotlight-card) */
+[data-rb-spotlight] {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+[data-rb-spotlight] .rb-spotlight-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    border-radius: inherit;
+    transition: opacity 0.28s ease;
+    z-index: 1;
+}
+
+:where([data-rb-spotlight] > :not(.rb-spotlight-layer)) {
+    position: relative;
+    z-index: 2;
+}
+
+/* 4. Magnet Wrapper (from reactbits.dev/animations/magnet) */
+[data-rb-magnet] {
+    will-change: transform;
+}
+
+/* 5. LogoLoop (from reactbits.dev/animations/logo-loop) */
+.rb-logoloop {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    user-select: none;
+    --logoloop-gap: clamp(2.5rem, 5.2vw, 4.75rem);
+    --logoloop-logoHeight: clamp(24px, 2.7vw, 34px);
+    --logoloop-fadeColor: #28225A;
+}
+
+.rb-logoloop--fade::before,
+.rb-logoloop--fade::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: clamp(32px, 11vw, 150px);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.rb-logoloop--fade::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--logoloop-fadeColor) 0%, rgba(40, 34, 90, 0) 100%);
+}
+
+.rb-logoloop--fade::after {
+    right: 0;
+    background: linear-gradient(270deg, var(--logoloop-fadeColor) 0%, rgba(40, 34, 90, 0) 100%);
+}
+
+.rb-logoloop__track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+}
+
+.rb-logoloop__list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.rb-logoloop__item {
+    flex: 0 0 auto;
+    margin-right: var(--logoloop-gap);
+    display: inline-flex;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.78);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.24s ease;
+}
+
+.rb-logoloop__item svg {
+    height: var(--logoloop-logoHeight);
+    width: auto;
+    display: block;
+    pointer-events: none;
+}
+
+[data-scale-on-hover="true"] .rb-logoloop__item:hover {
+    color: #FFFFFF;
+    transform: scale(1.09);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rb-blur-word,
+    [data-rb-fade] {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    [data-rb-spotlight] .rb-spotlight-layer {
+        display: none !important;
+    }
+
+    .rb-logoloop__clone {
+        display: none !important;
+    }
+
+    .rb-logoloop__track {
+        width: 100% !important;
+        transform: none !important;
+    }
+
+    .rb-logoloop__list {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.25rem 2.25rem;
+    }
+
+    .rb-logoloop__item {
+        margin-right: 0;
+    }
+}
