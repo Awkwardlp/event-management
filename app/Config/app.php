@@ -30,7 +30,8 @@ function base_url(string $path = ''): string
             $resolvedBase = rtrim($configured, '/');
         } elseif (!empty($_SERVER['HTTP_HOST'])) {
             $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-                || (($_SERVER['SERVER_PORT'] ?? null) == 443);
+                || (($_SERVER['SERVER_PORT'] ?? null) == 443)
+                || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
             $scheme = $isHttps ? 'https' : 'http';
             $host = $_SERVER['HTTP_HOST'];
 
